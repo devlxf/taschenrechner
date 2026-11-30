@@ -1,0 +1,69 @@
+name: schultaschenrechner
+description: Der Flutter-Emulator eines Taschenrechners.
+publish_to: 'none'
+version: 1.0.3+4
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  shared_preferences: ^2.3.3
+  pdfrx: ^2.4.3
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+  msix: ^3.16.1 
+
+flutter_launcher_icons:
+  image_path: "assets/icon.png"
+  
+  # Android-Konfiguration
+  android: "launcher_icon"
+  adaptive_icon_background: "#FFFFFF" 
+  adaptive_icon_foreground: "assets/icon-android.png"
+  
+  # iOS bleibt aus
+  ios: false
+  
+  web:
+    generate: true
+    image_path: "assets/icon.png"
+  
+  # Windows-Konfiguration
+  windows:
+    generate: true
+    image_path: "assets/icon.png"
+    icon_size: 256
+
+flutter:
+  uses-material-design: true
+  assets:
+    - pubspec.yaml
+    - assets/icon.png
+    - assets/logo-HT.png
+    - assets/01_HT-Spickzettel.pdf
+    - assets/02_HT-Kurzanleitung.pdf
+    - assets/03_HT-Bedienungsanleitung.pdf
+  # Punktmatrix-Schrift des LCD (erzeugt mit tool/lcd_font/build_font.py).
+  # Dieselbe Datei auch fuer fett, damit Flutter die Punkte nicht
+  # kuenstlich verdickt.
+  fonts:
+    - family: LcdDot
+      fonts:
+        - asset: assets/fonts/LcdDot.ttf
+        - asset: assets/fonts/LcdDot.ttf
+          weight: 700
+
+msix_config:
+  display_name: Taschenrechner
+  publisher_display_name: Taschenrechner
+  identity_name: com.meinname.mtaschenrechner
+  logo_path: assets/icon.png
