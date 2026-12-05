@@ -1,7 +1,7 @@
 // Service Worker des Taschenrechners: macht die Web-App zur PWA, die nach
 // dem ersten Besuch auch ohne Netz startet.
 //
-// Beim Veroeffentlichen (tool/web_veroeffentlichen.ps1) werden 20261205-113954-ad04679a6b51
+// Beim Veroeffentlichen (tool/web_veroeffentlichen.ps1) werden 20261205-121639-5cca1110f61c
 // und die Vorladeliste eingesetzt. Jede Veroeffentlichung aendert damit
 // diese Datei; der Browser bemerkt das beim naechsten Oeffnen, laedt die
 // neue Fassung komplett in einen eigenen Vorrat und schaltet erst dann um.
@@ -10,7 +10,7 @@
 // Unter `flutter run` (localhost) wird der Service Worker nicht angemeldet,
 // siehe web/flutter_bootstrap.js.
 
-const FASSUNG = '20261205-113954-ad04679a6b51';
+const FASSUNG = '20261205-121639-5cca1110f61c';
 const VORRAT = 'taschenrechner-' + FASSUNG;
 // Dateien fremder Server (Schriften von fonts.gstatic.com)
 const FREMD = 'taschenrechner-fremd';
