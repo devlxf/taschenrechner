@@ -34,6 +34,29 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <!-- Handy im Browser: Adress- und Navigationsleiste ausblenden. Vollbild
+       darf eine Seite nur nach einer Beruehrung verlangen, deshalb beim
+       ersten (und nach dem Verlassen per Zurueck beim naechsten) Tippen.
+       iPhone-Safari kennt kein Vollbild fuer Seiten - dort hilft nur
+       "Zum Home-Bildschirm" (manifest: fullscreen/standalone). -->
+  <script>
+    (function () {
+      var el = document.documentElement;
+      var req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!req || !window.matchMedia('(pointer: coarse)').matches) return;
+      function imVollbild() {
+        return document.fullscreenElement || document.webkitFullscreenElement ||
+          window.matchMedia('(display-mode: fullscreen)').matches;
+      }
+      window.addEventListener('touchend', function () {
+        if (imVollbild()) return;
+        try {
+          var p = req.call(el, { navigationUI: 'hide' });
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+      }, true);
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
