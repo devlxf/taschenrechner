@@ -84773,7 +84773,13 @@ if(!q)break;--s}if(s===k.c&&r&&k.b[s-1]===")"){o=s-1
 for(r=k.b,n=0;o>=0;--o){q=r[o]
 if(q===")")++n
 if(q==="("){--n
-if(n===0)break}}if(o>0&&r[o-1]==="^")s=o}if(s===0||k.b[s-1]!=="^")return-1;--s
+if(n===0)break}}if(o>0){q=r[o-1]
+if(q!=="^")r=o>1&&q==="-"&&r[o-2]==="^"
+else r=!0}else r=!1
+if(r)s=o}if(s>1){r=k.b
+r=r[s-1]==="-"&&r[s-2]==="^"}else r=!1
+if(r)--s
+if(s===0||k.b[s-1]!=="^")return-1;--s
 if(s===0)return-1
 r=k.b
 m=s-1
